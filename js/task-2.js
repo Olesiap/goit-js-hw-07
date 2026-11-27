@@ -27,14 +27,16 @@ const images = [
 
 const gallery = document.querySelector('.gallery');
 
-images.forEach(image => {
+const items = images.map(image => {
   const newItem = document.createElement('li');
-  const img = document.createElement('img');
-  img.setAttribute('alt', image.alt);
-  img.setAttribute('src', image.url);
-  img.setAttribute('width', '360px');
-  img.setAttribute('height', '300px');
-  newItem.append(img);
   newItem.classList.add('imageItem');
-  gallery.append(newItem);
+
+  const img = document.createElement('img');
+  img.src = image.url;
+  img.alt = image.alt;
+
+  newItem.append(img);
+  return newItem;
 });
+
+gallery.append(...items);
